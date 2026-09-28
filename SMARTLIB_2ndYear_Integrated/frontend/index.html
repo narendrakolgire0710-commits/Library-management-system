@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SMARTLIB | Library Management</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                S
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    SMARTLIB
+                </div>
+
+                <div class="brand-subtitle">
+                    Library Management
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            WORKSPACE
+        </div>
+
+
+        <nav>
+
+            <button
+                class="nav-item active"
+                data-page="dashboard"
+            >
+
+                <span class="icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="books"
+            >
+
+                <span class="icon">
+                    ▤
+                </span>
+
+                Books
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="members"
+            >
+
+                <span class="icon">
+                    ♙
+                </span>
+
+                Members
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="circulation"
+            >
+
+                <span class="icon">
+                    ↔
+                </span>
+
+                Issue & Return
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="services"
+            >
+
+                <span class="icon">
+                    ◇
+                </span>
+
+                Library Services
+
+            </button>
+
+
+            <!-- NEW CONTROL UNIT -->
+
+            <button
+                class="nav-item"
+                data-page="controlUnit"
+            >
+
+                <span class="icon">
+                    ⚙
+                </span>
+
+                Control Unit
+
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="server-box">
+
+                <span
+                    id="serverDot"
+                    class="server-dot"
+                ></span>
+
+                <div>
+
+                    <strong id="serverText">
+                        Connecting...
+                    </strong>
+
+                    <small id="serverInfo">
+                        Checking backend
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-footer">
+                SMARTLIB • College Project
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="main">
+
+
+        <!-- ================= TOP BAR ================= -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+
+                <span>
+                    ⌕
+                </span>
+
+                <input
+                    id="globalSearch"
+                    type="search"
+                    placeholder="Search books or authors..."
+                >
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <button
+                    id="themeButton"
+                    class="theme-button"
+                    title="Change theme"
+                >
+                    ◐
+                </button>
+
+
+                <div
+                    id="themeMenu"
+                    class="theme-menu"
+                >
+
+                    <button data-theme="light">
+                        Light
+                    </button>
+
+                    <button data-theme="dark">
+                        Midnight
+                    </button>
+
+                    <button data-theme="blue">
+                        Ocean
+                    </button>
+
+                    <button data-theme="green">
+                        Forest
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="today"
+                    class="date"
+                >
+                    Today
+                </div>
+
+
+                <div class="avatar">
+                    A
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <main class="content">
+
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section
+                id="dashboardPage"
+                class="page active"
+            >
+
+                <div class="hero">
+
+                    <div class="hero-text">
+
+                        <div class="eyebrow">
+                            SMART LIBRARY WORKSPACE
+                        </div>
+
+                        <h1>
+                            Your library,
+                            <span>
+                                beautifully organized.
+                            </span>
+                        </h1>
+
+                        <p>
+                            Manage books, members and
+                            circulation from one simple
+                            library workspace.
+                        </p>
+
+
+                        <div class="hero-buttons">
+
+                            <button
+                                class="primary"
+                                onclick="openPage('books')"
+                            >
+                                Browse Catalog
+                            </button>
+
+
+                            <button
+                                class="secondary"
+                                onclick="openPage('circulation')"
+                            >
+                                Manage Circulation
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- GRAPHICAL SHELF -->
+
+                    <div class="hero-visual">
+
+                        <div class="glow"></div>
+
+                        <canvas
+                            id="libraryCanvas"
+                            width="500"
+                            height="320"
+                        ></canvas>
+
+                        <div class="visual-label">
+                            Smart Library Collection
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="stats">
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            ▤
+                        </div>
+
+                        <div class="stat-name">
+                            Total Books
+                        </div>
+
+                        <div
+                            id="totalBooks"
+                            class="stat-value"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-note">
+                            In collection
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            ♙
+                        </div>
+
+                        <div class="stat-name">
+                            Members
+                        </div>
+
+                        <div
+                            id="totalMembers"
+                            class="stat-value"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-note">
+                            Registered
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+                            ↗
+                        </div>
+
+                        <div class="stat-name">
+                            Issued
+                        </div>
+
+                        <div
+                            id="issuedBooks"
+                            class="stat-value"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-note">
+                            Currently issued
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            ✓
+                        </div>
+
+                        <div class="stat-name">
+                            Available
+                        </div>
+
+                        <div
+                            id="availableBooks"
+                            class="stat-value"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-note">
+                            Ready to issue
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD LOWER -->
+
+                <div class="dashboard-grid">
+
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h2>
+                                    Recent Collection
+                                </h2>
+
+                                <p>
+                                    Latest books in SMARTLIB
+                                </p>
+
+                            </div>
+
+
+                            <button
+                                class="text-button"
+                                onclick="openPage('books')"
+                            >
+                                View all →
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            id="recentBooks"
+                            class="recent-books"
+                        ></div>
+
+                    </section>
+
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h2>
+                                    Quick Actions
+                                </h2>
+
+                                <p>
+                                    Common library tasks
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="quick-actions">
+
+
+                            <button
+                                class="quick-action"
+                                onclick="openPage('books')"
+                            >
+
+                                <span class="quick-icon blue">
+                                    ▤
+                                </span>
+
+                                <span>
+
+                                    <strong>
+                                        Browse Books
+                                    </strong>
+
+                                    <small>
+                                        Search the catalog
+                                    </small>
+
+                                </span>
+
+                                <b>
+                                    →
+                                </b>
+
+                            </button>
+
+
+                            <button
+                                class="quick-action"
+                                onclick="openPage('members')"
+                            >
+
+                                <span class="quick-icon purple">
+                                    ♙
+                                </span>
+
+                                <span>
+
+                                    <strong>
+                                        View Members
+                                    </strong>
+
+                                    <small>
+                                        Open directory
+                                    </small>
+
+                                </span>
+
+                                <b>
+                                    →
+                                </b>
+
+                            </button>
+
+
+                            <button
+                                class="quick-action"
+                                onclick="openPage('services')"
+                            >
+
+                                <span class="quick-icon green">
+                                    ◇
+                                </span>
+
+                                <span>
+
+                                    <strong>
+                                        Library Services
+                                    </strong>
+
+                                    <small>
+                                        Calculate amount
+                                    </small>
+
+                                </span>
+
+                                <b>
+                                    →
+                                </b>
+
+                            </button>
+
+
+                            <!-- CONTROL UNIT QUICK ACTION -->
+
+                            <button
+                                class="quick-action"
+                                onclick="openPage('controlUnit')"
+                            >
+
+                                <span class="quick-icon blue">
+                                    ⚙
+                                </span>
+
+                                <span>
+
+                                    <strong>
+                                        Control Unit
+                                    </strong>
+
+                                    <small>
+                                        Open processor simulator
+                                    </small>
+
+                                </span>
+
+                                <b>
+                                    →
+                                </b>
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= BOOKS ================= -->
+
+            <section
+                id="booksPage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            COLLECTION
+                        </div>
+
+                        <h2>
+                            Library Catalog
+                        </h2>
+
+                        <p>
+                            Search and manage the library
+                            collection.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="secondary"
+                        onclick="loadBooks()"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="toolbar panel">
+
+                    <div class="catalog-search">
+
+                        <span>
+                            ⌕
+                        </span>
+
+                        <input
+                            id="bookSearch"
+                            type="search"
+                            placeholder="Search title, author or ID..."
+                        >
+
+                    </div>
+
+
+                    <select
+                        id="bookFilter"
+                    >
+
+                        <option value="all">
+                            All Books
+                        </option>
+
+                        <option value="available">
+                            Available
+                        </option>
+
+                        <option value="issued">
+                            Issued
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    id="bookTable"
+                    class="panel table-panel"
+                ></div>
+
+            </section>
+
+
+            <!-- ================= MEMBERS ================= -->
+
+            <section
+                id="membersPage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            COMMUNITY
+                        </div>
+
+                        <h2>
+                            Members
+                        </h2>
+
+                        <p>
+                            Registered library members.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="secondary"
+                        onclick="loadMembers()"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="memberGrid"
+                    class="member-grid"
+                ></div>
+
+            </section>
+
+
+            <!-- ================= CIRCULATION ================= -->
+
+            <section
+                id="circulationPage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            CIRCULATION
+                        </div>
+
+                        <h2>
+                            Issue & Return
+                        </h2>
+
+                        <p>
+                            Manage book movement through
+                            the library.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="circulation-grid">
+
+
+                    <!-- ISSUE -->
+
+                    <div class="panel service-card">
+
+                        <div class="service-icon blue">
+                            ↗
+                        </div>
+
+                        <h3>
+                            Issue a Book
+                        </h3>
+
+                        <p>
+                            Select an available book
+                            and issue it.
+                        </p>
+
+
+                        <select
+                            id="issueSelect"
+                        ></select>
+
+
+                        <button
+                            class="primary full"
+                            onclick="issueSelected()"
+                        >
+                            Issue Book
+                        </button>
+
+
+                        <div
+                            id="issueMessage"
+                            class="message"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- RETURN -->
+
+                    <div class="panel service-card">
+
+                        <div class="service-icon green">
+                            ↙
+                        </div>
+
+                        <h3>
+                            Return a Book
+                        </h3>
+
+                        <p>
+                            Select an issued book
+                            and return it.
+                        </p>
+
+
+                        <select
+                            id="returnSelect"
+                        ></select>
+
+
+                        <button
+                            class="secondary full"
+                            onclick="returnSelected()"
+                        >
+                            Return Book
+                        </button>
+
+
+                        <div
+                            id="returnMessage"
+                            class="message"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="circulationTable"
+                    class="panel table-panel"
+                ></div>
+
+            </section>
+
+
+            <!-- ================= SERVICES ================= -->
+
+            <section
+                id="servicesPage"
+                class="page"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            LIBRARY SERVICES
+                        </div>
+
+                        <h2>
+                            Usage Calculator
+                        </h2>
+
+                        <p>
+                            Calculate a simple library
+                            service amount.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="service-grid">
+
+
+                    <div class="panel calculator">
+
+                        <div class="service-icon purple">
+                            ◇
+                        </div>
+
+                        <h3>
+                            Calculate Amount
+                        </h3>
+
+                        <p>
+                            Enter days and daily rate.
+                        </p>
+
+
+                        <label>
+                            Number of days
+                        </label>
+
+                        <input
+                            id="serviceDays"
+                            type="number"
+                            value="5"
+                            min="0"
+                        >
+
+
+                        <label>
+                            Daily rate
+                        </label>
+
+                        <input
+                            id="serviceRate"
+                            type="number"
+                            value="2"
+                            min="0"
+                        >
+
+
+                        <button
+                            class="primary full"
+                            onclick="calculateService()"
+                        >
+                            Calculate
+                        </button>
+
+                    </div>
+
+
+                    <div class="panel result-card">
+
+                        <div class="result-title">
+                            ESTIMATED AMOUNT
+                        </div>
+
+                        <div
+                            id="serviceAmount"
+                            class="result-value"
+                        >
+                            ₹0
+                        </div>
+
+                        <p
+                            id="serviceText"
+                        >
+                            Enter values and calculate.
+                        </p>
+
+                        <div class="result-note">
+                            Connected to the
+                            SMARTLIB backend.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= CONTROL UNIT ================= -->
+
+            <section
+                id="controlUnitPage"
+                class="page"
+            >
+
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            PROCESSOR CONTROL
+                        </div>
+
+                        <h2>
+                            Control Unit
+                        </h2>
+
+                        <p>
+                            Decode instructions and observe
+                            processor control signals.
+                        </p>
+
+                    </div>
+
+
+                    <div class="cu-status-badge">
+
+                        <span class="cu-status-dot"></span>
+
+                        Assembly Control Ready
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONTROL UNIT COMMAND -->
+
+                <div class="cu-layout">
+
+
+                    <!-- INSTRUCTION DECODER -->
+
+                    <div class="panel cu-command-panel">
+
+                        <div class="cu-panel-title">
+
+                            <div>
+
+                                <span class="cu-kicker">
+                                    INSTRUCTION DECODER
+                                </span>
+
+                                <h2>
+                                    Execute Instruction
+                                </h2>
+
+                            </div>
+
+                            <div class="cu-opcode-badge">
+                                OPCODE
+                            </div>
+
+                        </div>
+
+
+                        <div class="cu-form">
+
+                            <label
+                                for="controlOpcode"
+                            >
+                                Instruction
+                            </label>
+
+
+                            <select
+                                id="controlOpcode"
+                            >
+
+                                <option value="1">
+                                    ADD
+                                </option>
+
+                                <option value="2">
+                                    SUB
+                                </option>
+
+                                <option value="3">
+                                    MUL
+                                </option>
+
+                                <option value="4">
+                                    CMP
+                                </option>
+
+                            </select>
+
+
+                            <button
+                                class="cu-execute-btn"
+                                onclick="runControlUnit()"
+                            >
+
+                                <span>
+                                    ▶
+                                </span>
+
+                                Decode Instruction
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="cu-instruction-info">
+
+
+                            <div>
+
+                                <span>
+                                    Selected Instruction
+                                </span>
+
+                                <strong
+                                    id="cuInstruction"
+                                >
+                                    ADD
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Control Word
+                                </span>
+
+                                <strong
+                                    id="cuControlWord"
+                                >
+                                    0000 0111
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- INSTRUCTION FLOW -->
+
+                    <div class="panel cu-visual-panel">
+
+                        <div class="cu-panel-title">
+
+                            <div>
+
+                                <span class="cu-kicker">
+                                    EXECUTION FLOW
+                                </span>
+
+                                <h2>
+                                    CPU Instruction Cycle
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="cu-flow">
+
+
+                            <div
+                                class="cu-step"
+                                id="cuFetch"
+                            >
+
+                                <span class="cu-step-number">
+                                    01
+                                </span>
+
+                                <strong>
+                                    FETCH
+                                </strong>
+
+                                <small>
+                                    Get instruction
+                                </small>
+
+                            </div>
+
+
+                            <div class="cu-arrow">
+                                →
+                            </div>
+
+
+                            <div
+                                class="cu-step"
+                                id="cuDecode"
+                            >
+
+                                <span class="cu-step-number">
+                                    02
+                                </span>
+
+                                <strong>
+                                    DECODE
+                                </strong>
+
+                                <small>
+                                    Identify opcode
+                                </small>
+
+                            </div>
+
+
+                            <div class="cu-arrow">
+                                →
+                            </div>
+
+
+                            <div
+                                class="cu-step"
+                                id="cuExecute"
+                            >
+
+                                <span class="cu-step-number">
+                                    03
+                                </span>
+
+                                <strong>
+                                    EXECUTE
+                                </strong>
+
+                                <small>
+                                    Generate signals
+                                </small>
+
+                            </div>
+
+
+                            <div class="cu-arrow">
+                                →
+                            </div>
+
+
+                            <div
+                                class="cu-step"
+                                id="cuWrite"
+                            >
+
+                                <span class="cu-step-number">
+                                    04
+                                </span>
+
+                                <strong>
+                                    WRITE BACK
+                                </strong>
+
+                                <small>
+                                    Store result
+                                </small>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONTROL SIGNALS -->
+
+                <div class="panel cu-signals-panel">
+
+
+                    <div class="cu-section-heading">
+
+                        <div>
+
+                            <span class="cu-kicker">
+                                GENERATED SIGNALS
+                            </span>
+
+                            <h2>
+                                Control Signals
+                            </h2>
+
+                        </div>
+
+
+                        <span
+                            id="cuResultText"
+                            class="cu-result-text"
+                        >
+                            Waiting for instruction
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="cu-signal-grid">
+
+
+                        <!-- REGISTER READ -->
+
+                        <div class="cu-signal-card">
+
+                            <div class="cu-signal-top">
+
+                                <span class="cu-signal-icon">
+                                    R
+                                </span>
+
+                                <span
+                                    id="regRead"
+                                    class="cu-signal-state off"
+                                >
+                                    OFF
+                                </span>
+
+                            </div>
+
+
+                            <strong>
+                                Register Read
+                            </strong>
+
+                            <small>
+                                Reads source register values
+                            </small>
+
+                        </div>
+
+
+
+                        <!-- ALU ENABLE -->
+
+                        <div class="cu-signal-card">
+
+                            <div class="cu-signal-top">
+
+                                <span class="cu-signal-icon">
+                                    A
+                                </span>
+
+                                <span
+                                    id="aluEnable"
+                                    class="cu-signal-state off"
+                                >
+                                    OFF
+                                </span>
+
+                            </div>
+
+
+                            <strong>
+                                ALU Enable
+                            </strong>
+
+                            <small>
+                                Enables arithmetic operation
+                            </small>
+
+                        </div>
+
+
+
+                        <!-- REGISTER WRITE -->
+
+                        <div class="cu-signal-card">
+
+                            <div class="cu-signal-top">
+
+                                <span class="cu-signal-icon">
+                                    W
+                                </span>
+
+                                <span
+                                    id="regWrite"
+                                    class="cu-signal-state off"
+                                >
+                                    OFF
+                                </span>
+
+                            </div>
+
+
+                            <strong>
+                                Register Write
+                            </strong>
+
+                            <small>
+                                Writes result to register
+                            </small>
+
+                        </div>
+
+
+
+                        <!-- FLAG WRITE -->
+
+                        <div class="cu-signal-card">
+
+                            <div class="cu-signal-top">
+
+                                <span class="cu-signal-icon">
+                                    F
+                                </span>
+
+                                <span
+                                    id="flagWrite"
+                                    class="cu-signal-state off"
+                                >
+                                    OFF
+                                </span>
+
+                            </div>
+
+
+                            <strong>
+                                Flag Write
+                            </strong>
+
+                            <small>
+                                Updates processor flags
+                            </small>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- INTEGRATION -->
+
+                <div class="panel cu-architecture">
+
+                    <span class="cu-kicker">
+                        SMARTLIB INTEGRATION
+                    </span>
+
+                    <h2>
+                        Control Flow
+                    </h2>
+
+
+                    <div class="cu-architecture-flow">
+
+
+                        <div class="cu-arch-box">
+                            Website
+                        </div>
+
+
+                        <div class="cu-arch-line">
+                            →
+                        </div>
+
+
+                        <div class="cu-arch-box">
+                            C++ Backend
+                        </div>
+
+
+                        <div class="cu-arch-line">
+                            →
+                        </div>
+
+
+                        <div class="cu-arch-box">
+                            NASM Control Unit
+                        </div>
+
+
+                        <div class="cu-arch-line">
+                            →
+                        </div>
+
+
+                        <div class="cu-arch-box">
+                            Control Signals
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= TOAST ================= -->
+
+    <div
+        id="toast"
+        class="toast"
+    ></div>
+
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>

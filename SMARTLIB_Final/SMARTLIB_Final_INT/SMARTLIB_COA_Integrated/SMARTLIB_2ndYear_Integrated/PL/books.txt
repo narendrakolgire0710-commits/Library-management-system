@@ -1,0 +1,53 @@
+101|C++ Programming|Bjarne Stroustrup|Available
+102|Data Structures|Schaum|Available
+103|Computer Organization|Carl Hamacher|Available
+104|Computer Graphics|Donald Hearn|Available
+105|Object Oriented Programming|Robert Lafore|Available
+106|Python Crash Course|Eric Matthes|Available
+107|Automate the Boring Stuff with Python|Al Sweigart|Available
+108|Effective C++|Scott Meyers|Available
+109|The C Programming Language|Brian W. Kernighan|Available
+110|Clean Code|Robert C. Martin|Available
+111|The Pragmatic Programmer|Andrew Hunt|Available
+112|Computer Networks|Andrew S. Tanenbaum|Available
+113|Operating Systems: Three Easy Pieces|Remzi H. Arpaci-Dusseau|Available
+114|Database Management Systems|Raghu Ramakrishnan|Available
+115|Artificial Intelligence: A Modern Approach|Stuart Russell|Available
+116|Deep Learning|Ian Goodfellow|Available
+117|Hands-On Machine Learning|Aurélien Géron|Available
+118|Learning Java|Kathy Sierra|Available
+119|Head First Design Patterns|Eric Freeman|Available
+120|Introduction to the Theory of Computation|Michael Sipser|Available
+121|Discrete Mathematics and Its Applications|Kenneth Rosen|Available
+122|Engineering Mathematics|B. S. Grewal|Available
+123|The Linux Command Line|William Shotts|Available
+124|Git Pro|Scott Chacon|Available
+125|Web Development with HTML, CSS, JavaScript|Jon Duckett|Available
+126|Eloquent JavaScript|Marijn Haverbeke|Available
+127|You Don't Know JS|Kyle Simpson|Available
+128|Computer Architecture|John L. Hennessy|Available
+129|Digital Design|M. Morris Mano|Available
+130|Modern Operating Systems|Andrew S. Tanenbaum|Available
+131|Software Engineering|Ian Sommerville|Available
+132|Introduction to Algorithms|Thomas H. Cormen|Available
+133|Data Structures and Algorithm Analysis|Mark Allen Weiss|Available
+134|The Algorithm Design Manual|Steven S. Skiena|Available
+135|Programming in C++|E. Balagurusamy|Available
+136|Let Us C|Yashavant Kanetkar|Available
+137|Programming with Java|E. Balagurusamy|Available
+138|Fluent Python|Luciano Ramalho|Available
+139|The Art of Computer Programming|Donald E. Knuth|Available
+140|Computer Graphics: Principles and Practice|John F. Hughes|Available
+141|Fundamentals of Database Systems|Ramez Elmasri|Available
+142|Cloud Computing|Rajkumar Buyya|Available
+143|Cyber Security Essentials|Charles J. Brooks|Available
+144|Hands-On Network Programming with C|Lewis Van Winkle|Available
+145|Practical Electronics for Inventors|Paul Scherz|Available
+146|The Innovators|Walter Isaacson|Available
+147|Atomic Habits|James Clear|Available
+148|Think Like a Programmer|V. Anton Spraul|Available
+149|Code Complete|Steve McConnell|Available
+150|Structure and Interpretation of Computer Programs|Harold Abelson|Available
+151|Computer Fundamentals|P. K. Sinha|Available
+152|Digital Logic Design|M. Morris Mano|Available
+153|Engineering Physics|H. K. Malik|Available

@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1220" />
+    <title>SmartLib — Library Management System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Icon sprite (inline so the app works offline, from a file or a server) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-dashboard" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" /issu>
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path
+            d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"
+          />
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </symbol>
+        <symbol id="i-swap" viewBox="0 0 24 24">
+          <path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4" />
+        </symbol>
+        <symbol id="i-fine" viewBox="0 0 24 24">
+          <rect x="2" y="6" width="20" height="12" rx="2" />
+          <circle cx="12" cy="12" r="2.5" />
+          <path d="M6 12h.01M18 12h.01" />
+        </symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <rect x="9" y="9" width="6" height="6" />
+          <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
+        </symbol>
+        <symbol id="i-cube" viewBox="0 0 24 24">
+          <path
+            d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"
+          />
+          <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5v14" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+          <path
+            d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+          />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24">
+          <path d="M3 7v6h6" />
+          <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 6v6l4 2" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path
+            d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+          />
+          <path d="M12 9v4M12 17h.01" />
+        </symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24">
+          <path d="M13 2 3 14h9l-1 8 10-12h-9z" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="m6 3 14 9-14 9z" />
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+          <rect x="6" y="4" width="4" height="16" />
+          <rect x="14" y="4" width="4" height="16" />
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+          <path
+            d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"
+          />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path
+            d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
+          />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M9 11l3 3L22 4" />
+        </symbol>
+        <symbol id="i-tablet" viewBox="0 0 24 24">
+          <rect x="5" y="2" width="14" height="20" rx="2" />
+          <path d="M12 18h.01" />
+        </symbol>
+        <symbol id="i-server" viewBox="0 0 24 24">
+          <rect x="2" y="2" width="20" height="8" rx="2" />
+          <rect x="2" y="14" width="20" height="8" rx="2" />
+          <path d="M6 6h.01M6 18h.01" />
+        </symbol>
+        <symbol id="i-scissors" viewBox="0 0 24 24">
+          <circle cx="6" cy="6" r="3" />
+          <circle cx="6" cy="18" r="3" />
+          <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12" />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+          />
+        </symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24">
+          <path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18" />
+        </symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24">
+          <path d="m12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        </symbol>
+        <symbol id="i-type" viewBox="0 0 24 24">
+          <path d="M4 7V4h16v3M9 20h6M12 4v16" />
+        </symbol>
+        <symbol id="i-database" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path
+            d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4 3 9 3s9-1.34 9-3"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="scrim" id="scrim"></div>
+
+    <aside id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-mark"
+          ><svg class="ic"><use href="#i-book" /></svg
+        ></span>
+        <div><b>SmartLib</b><small>Library Management</small></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav id="nav">
+        <a href="#dashboard" data-page="dashboard"
+          ><span class="ni"
+            ><svg class="ic"><use href="#i-dashboard" /></svg></span
+          ><span class="t">Dashboard</span></a
+        >
+        <a href="#books" data-page="books"
+          ><span class="ni"
+            ><svg class="ic"><use href="#i-book" /></svg></span
+          ><span class="t">Books</span></a
+        >
+        <a href="#members" data-page="members"
+          ><span class="ni"
+            ><svg class="ic"><use href="#i-users" /></svg></span
+          ><span class="t">Members</span></a
+        >
+        <a href="#circulation" data-page="circulation"
+          ><span class="ni"
+            ><svg class="ic"><use href="#i-swap" /></svg></span
+          ><span class="t">Circulation</span
+          ><span class="count" id="navLoans" hidden>0</span></a
+        >
+        <a href="#fines" data-page="fines"
+          ><span class="ni"
+            ><svg class="ic"><use href="#i-fine" /></svg></span
+          ><span class="t">Fines</span></a
+        >
+      </nav>
+      <div class="nav-label">Platform</div>
+      <nav>
+        <a href="#console" data-page="console"
+          ><span class="ni"
+            ><svg class="ic"><use href="#i-cpu" /></svg></span
+          ><span class="t">System Console</span></a
+        >
+        <a href="#graphics" data-page="graphics"
+          ><span class="ni"
+            ><svg class="ic"><use href="#i-cube" /></svg></span
+          ><span class="t">Graphics Studio</span></a
+        >
+      </nav>
+      <div class="me">
+        <span class="avatar">L</span>
+        <div><b>Librarian</b><small>Administrator</small></div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <button
+          class="icon-btn menu-btn"
+          id="menuBtn"
+          aria-label="Open navigation"
+        >
+          <svg class="ic"><use href="#i-menu" /></svg>
+        </button>
+        <div class="search">
+          <svg class="ic"><use href="#i-search" /></svg
+          ><input
+            id="search"
+            type="search"
+            placeholder="Search books or members…"
+            aria-label="Search books or members"
+            autocomplete="off"
+          />
+        </div>
+        <div class="top-right">
+          <span
+            class="chip"
+            id="serverChip"
+            title="Status of the SmartLib backend service"
+            ><i class="dot"></i><span>Backend offline</span></span
+          >
+          <span class="chip hide-sm" id="today"></span>
+          <span class="avatar">L</span>
+        </div>
+      </header>
+
+      <main>
+        <!-- ============ DASHBOARD ============ -->
+        <section class="page" id="page-dashboard">
+          <div class="head">
+            <div>
+              <h1>Dashboard</h1>
+              <p class="sub">Your library at a glance.</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn ghost" data-open="memberModal">
+                <svg class="ic"><use href="#i-plus" /></svg>Add member
+              </button>
+              <button class="btn" data-open="bookModal">
+                <svg class="ic"><use href="#i-plus" /></svg>Add book
+              </button>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <span class="ico c1"
+                ><svg class="ic"><use href="#i-book" /></svg
+              ></span>
+              <div><b id="statBooks">0</b><span>Books</span></div>
+            </div>
+            <div class="stat">
+              <span class="ico c2"
+                ><svg class="ic"><use href="#i-users" /></svg
+              ></span>
+              <div><b id="statMembers">0</b><span>Members</span></div>
+            </div>
+            <div class="stat">
+              <span class="ico c3"
+                ><svg class="ic"><use href="#i-swap" /></svg
+              ></span>
+              <div><b id="statIssued">0</b><span>Book Issued</span></div>
+            </div>
+            <div class="stat">
+              <span class="ico c4"
+                ><svg class="ic"><use href="#i-alert" /></svg
+              ></span>
+              <div><b id="statOverdue">0</b><span>Overdue</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Instant book lookup</h2>
+                  <p class="sub">Find any Book by its ID in a single step.</p>
+                </div>
+                <span class="tag good"
+                  ><svg class="ic"><use href="#i-zap" /></svg>Indexed</span
+                >
+              </div>
+              <div class="inline-form">
+                <div class="field grow">
+                  <label for="dashLookupInput">Book ID</label
+                  ><input
+                    id="dashLookupInput"
+                    placeholder="e.g. B105 or 105"
+                    autocomplete="off"
+                  />
+                </div>
+                <button class="btn" id="dashLookupBtn">Look up</button>
+              </div>
+              <div id="dashLookupResult" class="result"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Needs attention</h2>
+                  <p class="sub">
+                    Overdue loans and members waiting for a book.
+                  </p>
+                </div>
+              </div>
+              <div id="attentionPanel"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Active loans</h2>
+                <p class="sub">Books that are currently checked out.</p>
+              </div>
+              <a class="btn ghost" href="#circulation">Open circulation</a>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Issued</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashLoanRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Books ============ -->
+        <section class="page" id="page-books">
+          <div class="head">
+            <div>
+              <h1>Books</h1>
+              <p class="sub">Add, find, order and remove titles.</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn" data-open="bookModal">
+                <svg class="ic"><use href="#i-plus" /></svg>Add book
+              </button>
+            </div>
+          </div>
+
+          <div class="tools">
+            <div class="card tool">
+              <h3>
+                <svg class="ic"><use href="#i-search" /></svg>Find
+              </h3>
+              <div class="inline-form">
+                <select id="searchField" aria-label="Search method">
+                  <option value="title">Title (sequential)</option>
+                  <option value="author">Author (sequential)</option>
+                  <option value="id">Book ID (binary)</option>
+                  <option value="hash">Book ID (instant index)</option>
+                </select>
+                <input
+                  id="searchKey"
+                  class="grow"
+                  placeholder="Type to search…"
+                  aria-label="Search text"
+                />
+                <button class="btn" id="searchBtn">Search</button>
+                <button class="btn ghost" id="clearSearchBtn">Clear</button>
+              </div>
+              <p class="info" id="searchInfo" aria-live="polite"></p>
+            </div>
+            <div class="card tool">
+              <h3>
+                <svg class="ic"><use href="#i-layers" /></svg>Order
+              </h3>
+              <div class="inline-form">
+                <select id="sortAlgo" aria-label="Sort method">
+                  <option value="bubble">Bubble sort</option>
+                  <option value="selection">Selection sort</option>
+                  <option value="insertion">Insertion sort</option>
+                  <option value="merge" selected>Merge sort</option>
+                  <option value="quick">Quick sort</option>
+                </select>
+                <select id="sortKey" aria-label="Sort by">
+                  <option value="id">by Book ID</option>
+                  <option value="title">by Title</option>
+                  <option value="author">by Author</option>
+                </select>
+                <button class="btn" id="sortBtn">Sort</button>
+              </div>
+              <p class="info" id="sortInfo" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>All titles</h2>
+                <p class="sub" id="bookCount"></p>
+              </div>
+              <div class="inline-form">
+                <input
+                  id="removeBookId"
+                  placeholder="Book ID to remove"
+                  aria-label="Book ID to remove"
+                />
+                <button class="btn danger" id="removeBookBtn">Remove</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Waitlist</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="bookRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ MEMBERS ============ -->
+        <section class="page" id="page-members">
+          <div class="head">
+            <div>
+              <h1>Members</h1>
+              <p class="sub">Everyone who can borrow from the library.</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn" data-open="memberModal">
+                <svg class="ic"><use href="#i-plus" /></svg>Add member
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>All members</h2>
+                <p class="sub" id="memberCount"></p>
+              </div>
+              <div class="inline-form">
+                <input
+                  id="removeMemberId"
+                  placeholder="Member ID to remove"
+                  aria-label="Member ID to remove"
+                />
+                <button class="btn danger" id="removeMemberBtn">Remove</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>On loan</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="memberRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CIRCULATION ============ -->
+        <section class="page" id="page-circulation">
+          <div class="head">
+            <div>
+              <h1>Circulation</h1>
+              <p class="sub">
+                Issue and return books. A member joins the waitlist when a title
+                is taken; returning hands it to the next in line.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2>Issue a book</h2>
+              <p class="sub">
+                Print books are lent for 14 days, e-books for 7.
+              </p>
+              <div class="form-stack">
+                <div class="field">
+                  <label for="issueBook">Book</label
+                  ><select id="issueBook"></select>
+                </div>
+                <div class="field">
+                  <label for="issueMember">Member</label
+                  ><select id="issueMember"></select>
+                </div>
+                <div class="field">
+                  <label for="issueDate">Issue date</label
+                  ><input type="date" id="issueDate" />
+                </div>
+                <button class="btn" id="issueBtn">Issue / join waitlist</button>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Return a book</h2>
+              <p class="sub">
+                Overdue returns are charged automatically at the fine rate set
+                on the Fines page.
+              </p>
+              <div class="form-stack">
+                <div class="field">
+                  <label for="returnBook">Issued book</label
+                  ><select id="returnBook"></select>
+                </div>
+                <button class="btn" id="returnBtn">Return book</button>
+              </div>
+              <div id="returnResult" class="result" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Active loans</h2>
+                <p class="sub">Due dates follow the item type.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Issued</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="loanRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Waitlist</h2>
+                  <p class="sub">
+                    First come, first served (up to 5 per title).
+                  </p>
+                </div>
+              </div>
+              <div id="queuePanel"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Return history</h2>
+                  <p class="sub">Most recent return first.</p>
+                </div>
+                <button class="btn ghost" id="undoBtn">
+                  <svg class="ic"><use href="#i-undo" /></svg>Undo last return
+                </button>
+              </div>
+              <div id="stackPanel"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ FINES ============ -->
+        <section class="page" id="page-fines">
+          <div class="head">
+            <div>
+              <h1>Fines</h1>
+              <p class="sub">
+                Late fees are calculated by the SmartLib backend.
+              </p>
+            </div>
+            <span class="chip" data-server-chip
+              ><i class="dot"></i><span>Backend offline</span></span
+            >
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2>Late fee calculator</h2>
+              <p class="sub">Fine = days late × fine per day.</p>
+              <div class="inline-form" style="margin-top: 16px">
+                <div class="field">
+                  <label for="fineDays">Days late</label
+                  ><input id="fineDays" value="12" inputmode="numeric" />
+                </div>
+                <div class="field">
+                  <label for="fineRate">Fine per day (₹)</label
+                  ><input id="fineRate" inputmode="numeric" />
+                </div>
+                <button class="btn" id="fineBtn">Calculate</button>
+              </div>
+              <div id="fineResult" class="result"></div>
+            </div>
+            <div class="card">
+              <h2>Fine policy</h2>
+              <p class="sub">
+                The default rate applied when a late book is returned.
+              </p>
+              <div class="inline-form" style="margin-top: 16px">
+                <div class="field">
+                  <label for="policyRate">Fine per day (₹)</label
+                  ><input id="policyRate" inputmode="numeric" />
+                </div>
+                <button class="btn" id="policySave">Save rate</button>
+              </div>
+              <div class="kv" style="margin-top: 16px">
+                <span>Fines recorded</span><b id="fineCount">0</b>
+                <span>Total charged</span><b id="fineTotal">₹ 0</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Fine ledger</h2>
+                <p class="sub">
+                  Charges recorded when overdue books were returned.
+                </p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Days late</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="fineRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ SYSTEM CONSOLE ============ -->
+        <section class="page" id="page-console">
+          <div class="head">
+            <div>
+              <h1>System Console</h1>
+              <p class="sub">
+                Look inside the engine that powers searching, fines and
+                processing.
+              </p>
+            </div>
+            <span class="chip" data-server-chip
+              ><i class="dot"></i><span>Backend offline</span></span
+            >
+          </div>
+
+          <div class="tabs" role="tablist" id="consoleTabs">
+            <button class="tab on" data-tab="index" role="tab">
+              <svg class="ic"><use href="#i-database" /></svg>Index inspector
+            </button>
+            <button class="tab" data-tab="arith" role="tab">
+              <svg class="ic"><use href="#i-fine" /></svg>Arithmetic unit
+            </button>
+            <button class="tab" data-tab="control" role="tab">
+              <svg class="ic"><use href="#i-cpu" /></svg>Control &amp; pipeline
+            </button>
+            <button class="tab" data-tab="text" role="tab">
+              <svg class="ic"><use href="#i-type" /></svg>Text engine
+            </button>
+            <button class="tab" data-tab="ds" role="tab">
+              <svg class="ic"><use href="#i-layers" /></svg>Stack &amp; queue
+            </button>
+          </div>
+
+          <!-- Index inspector -->
+          <div class="panel on" id="tab-index">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Books index</h2>
+                  <p class="sub">
+                    Every title is placed in a bucket computed from its ID, so a
+                    lookup takes one step on average. The index is rebuilt
+                    automatically whenever the Books changes.
+                  </p>
+                </div>
+                <span class="tag good"
+                  ><svg class="ic"><use href="#i-zap" /></svg>Live</span
+                >
+              </div>
+              <div class="metrics" id="indexMetrics"></div>
+              <div class="inline-form" style="margin-top: 18px">
+                <div class="field grow">
+                  <label for="idxInput">Look up a Book ID</label
+                  ><input
+                    id="idxInput"
+                    placeholder="e.g. B108 or 108"
+                    autocomplete="off"
+                  />
+                </div>
+                <button class="btn" id="idxBtn">Look up</button>
+                <button class="btn ghost" id="idxReset">Reset</button>
+              </div>
+              <div id="idxResult" class="result"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Buckets</h2>
+                  <p class="sub" id="idxFormula"></p>
+                </div>
+              </div>
+              <div id="idxBuckets" class="buckets"></div>
+            </div>
+          </div>
+
+          <!-- Arithmetic -->
+          <div class="panel" id="tab-arith">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Multiplier</h2>
+                  <p class="sub">
+                    64-bit signed multiplication. Each step reads the bit pair
+                    (Q0, Q-1), adds or subtracts M, then shifts A : Q : Q-1
+                    right.
+                  </p>
+                </div>
+              </div>
+              <div class="inline-form">
+                <div class="field">
+                  <label for="boothA">Multiplicand (M)</label
+                  ><input id="boothA" value="7" inputmode="numeric" />
+                </div>
+                <div class="field">
+                  <label for="boothB">Multiplier (Q)</label
+                  ><input id="boothB" value="-3" inputmode="numeric" />
+                </div>
+                <button class="btn" id="boothBtn">Multiply</button>
+              </div>
+              <div id="boothResult" class="result"></div>
+              <div id="boothStepsWrap" hidden>
+                <label class="check"
+                  ><input type="checkbox" id="boothOnlyOps" /> Show only the
+                  steps that add or subtract</label
+                >
+                <div class="steps">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Step</th>
+                        <th>Q0 Q-1</th>
+                        <th>Operation</th>
+                        <th>A (after shift)</th>
+                        <th>Q (after shift)</th>
+                        <th>Q-1</th>
+                      </tr>
+                    </thead>
+                    <tbody id="boothSteps"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Control & pipeline -->
+          <div class="panel" id="tab-control">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Instruction decoder</h2>
+                  <p class="sub">
+                    Pick an operation to see the control signals the control
+                    unit raises for it.
+                  </p>
+                </div>
+                <div class="inline-form">
+                  <select id="cuOpcodeSelect" aria-label="Operation">
+                    <option value="1">1 · ADD</option>
+                    <option value="2">2 · SUB</option>
+                    <option value="3">3 · MUL</option>
+                    <option value="4">4 · CMP</option>
+                    <option value="5" selected>5 · BOOTH multiply</option>
+                    <option value="6">6 · STRING</option>
+                    <option value="7">7 · LOAD</option>
+                    <option value="8">8 · STORE</option>
+                    <option value="9">9 · BRANCH</option>
+                    <option value="10">10 · INDEX LOOKUP</option>
+                  </select>
+                  <button class="btn" id="cuDecodeBtn">Decode</button>
+                </div>
+              </div>
+              <p id="cuOpDescription" class="note"></p>
+              <div class="grid-2">
+                <div>
+                  <h4 class="mini">Control signals</h4>
+                  <div id="cuSignalsGrid" class="signals"></div>
+                </div>
+                <div>
+                  <h4 class="mini">Control word</h4>
+                  <div class="kv" id="cuWordKv"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Execution cycle</h2>
+                  <p class="sub">
+                    Micro-operations performed in each clock step.
+                  </p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Step</th>
+                      <th>Stage</th>
+                      <th>Micro-operation</th>
+                      <th>Active signals</th>
+                      <th>Word</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cuCycleRows"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>5-stage pipeline</h2>
+                  <p class="sub">
+                    Like a car-wash line: while one instruction is being worked
+                    on, the next one is already waiting in the earlier stage.
+                    Pick a scenario and press Simulate.
+                  </p>
+                </div>
+                <div class="inline-form">
+                  <select
+                    id="pipelineModeSelect"
+                    aria-label="Pipeline scenario"
+                  >
+                    <option value="ideal" selected>
+                      1 · Smooth run (no problems)
+                    </option>
+                    <option value="hazard_stall">
+                      2 · Waiting for a result (stall)
+                    </option>
+                    <option value="hazard_forward">
+                      3 · Shortcut fixes the wait (forwarding)
+                    </option>
+                    <option value="branch">4 · Jump instruction (flush)</option>
+                  </select>
+                  <button class="btn" id="pipelineRunBtn">Simulate</button>
+                </div>
+              </div>
+
+              <div class="stages-simple" id="stagesSimple">
+                <div class="ss">
+                  <span class="stg st-IF">IF</span><b>Fetch</b
+                  ><small>Get the instruction</small>
+                </div>
+                <div class="ss">
+                  <span class="stg st-ID">ID</span><b>Decode</b
+                  ><small>Understand it</small>
+                </div>
+                <div class="ss">
+                  <span class="stg st-EX">EX</span><b>Execute</b
+                  ><small>Do the calculation</small>
+                </div>
+                <div class="ss">
+                  <span class="stg st-MEM">MEM</span><b>Memory</b
+                  ><small>Read / write data</small>
+                </div>
+                <div class="ss">
+                  <span class="stg st-WB">WB</span><b>Write back</b
+                  ><small>Save the answer</small>
+                </div>
+              </div>
+
+              <div class="banner" id="pipelineBanner">
+                <b id="pipelineBannerTitle">—</b>
+                <p id="pipelineBannerDesc"></p>
+                <small id="pipelineBannerNote"></small>
+              </div>
+              <div class="metrics" id="pipeMetrics"></div>
+              <div class="stepper">
+                <div class="inline-form">
+                  <button class="btn ghost" id="pipePrevBtn">◀ Back</button
+                  ><b id="pipeCurrentCycleLabel">Whole timeline</b
+                  ><button class="btn ghost" id="pipeNextBtn">Next ▶</button>
+                </div>
+                <div class="inline-form">
+                  <button class="btn" id="pipeAnimateBtn">
+                    <svg class="ic"><use href="#i-play" /></svg
+                    ><span>Play</span></button
+                  ><button class="btn ghost" id="pipeShowAllBtn">
+                    Show all
+                  </button>
+                </div>
+              </div>
+              <div class="regs" id="pipeRegistersGrid"></div>
+              <div class="legend">
+                <span class="st-IF">IF Fetch</span
+                ><span class="st-ID">ID Decode</span
+                ><span class="st-EX">EX Execute</span
+                ><span class="st-MEM">MEM Memory</span
+                ><span class="st-WB">WB Write back</span
+                ><span class="st-STALL">Stall = waiting</span
+                ><span class="st-FLUSH">Flush = thrown away</span>
+              </div>
+              <div class="table-wrap">
+                <table class="pipe">
+                  <thead id="pipelineTableHead"></thead>
+                  <tbody id="pipelineTableBody"></tbody>
+                </table>
+              </div>
+              <p class="note">
+                Each row is one instruction, each column (C1, C2, …) is one
+                clock tick. Read a row left to right to follow that instruction
+                through the 5 stages.
+              </p>
+            </div>
+          </div>
+
+          <!-- Text engine -->
+          <div class="panel" id="tab-text">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Text processing</h2>
+                  <p class="sub">
+                    Length, copy, compare, upper-case, reverse, count and find —
+                    the routines behind title search.
+                  </p>
+                </div>
+              </div>
+              <div class="inline-form">
+                <div class="field grow" style="min-width: 220px">
+                  <label for="strText">Text</label
+                  ><input id="strText" value="Computer Organization" />
+                </div>
+                <div class="field">
+                  <label for="strChar">Count character</label
+                  ><input
+                    id="strChar"
+                    value="o"
+                    maxlength="1"
+                    style="width: 110px"
+                  />
+                </div>
+                <div class="field">
+                  <label for="strOther">Find / compare with</label
+                  ><input id="strOther" value="Organ" />
+                </div>
+                <button class="btn" id="strBtn">Run</button>
+              </div>
+              <div id="strResult" class="result"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Server record search</h2>
+                  <p class="sub">
+                    Finds a word inside the titles and authors stored on the
+                    backend, ignoring case.
+                  </p>
+                </div>
+              </div>
+              <div class="inline-form">
+                <div class="field grow">
+                  <label for="coaSearch">Word</label
+                  ><input
+                    id="coaSearch"
+                    placeholder="e.g. comp, data, graphics"
+                    autocomplete="off"
+                  />
+                </div>
+                <button class="btn" id="coaSearchBtn">Search</button>
+              </div>
+              <p class="info" id="coaSearchInfo" aria-live="polite"></p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Title</th>
+                      <th>Author</th>
+                      <th>Match</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="coaSearchRows">
+                    <tr>
+                      <td colspan="5" class="empty">
+                        Search to see matching records.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Stack & queue -->
+          <div class="panel" id="tab-ds">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Stack &amp; queue (C++ backend)</h2>
+                  <p class="sub">
+                    The waitlist is a queue (first in, first out) and the return
+                    history is a stack (last in, first out). Both run inside the
+                    backend. Opening this tab copies the website's current
+                    waitlists and returns into them.
+                  </p>
+                </div>
+                <button class="btn ghost" id="dsSyncBtn">
+                  <svg class="ic"><use href="#i-refresh" /></svg>Sync from
+                  website
+                </button>
+              </div>
+              <p class="info" id="dsInfo" aria-live="polite"></p>
+            </div>
+            <div class="dsgrid">
+              <div class="card">
+                <h2>Queue — waitlist</h2>
+                <p class="sub">
+                  Enqueue adds at the back. Dequeue removes from the front. Max
+                  5 per book.
+                </p>
+                <div class="form-stack">
+                  <div class="field">
+                    <label for="dsQBook">Book</label
+                    ><select id="dsQBook"></select>
+                  </div>
+                  <div class="field">
+                    <label for="dsQMember">Member</label
+                    ><select id="dsQMember"></select>
+                  </div>
+                  <div class="inline-form">
+                    <button class="btn" id="dsEnqueue">Enqueue</button
+                    ><button class="btn ghost" id="dsDequeue">Dequeue</button>
+                  </div>
+                </div>
+                <div class="dsrow" id="dsQueueView"></div>
+                <p class="info" id="dsQueueMsg" aria-live="polite"></p>
+              </div>
+              <div class="card">
+                <h2>Stack — return history</h2>
+                <p class="sub">
+                  Push puts a record on top. Pop removes the top one. Max 20
+                  records.
+                </p>
+                <div class="form-stack">
+                  <div class="field">
+                    <label for="dsSBook">Book</label
+                    ><select id="dsSBook"></select>
+                  </div>
+                  <div class="field">
+                    <label for="dsSMember">Member</label
+                    ><select id="dsSMember"></select>
+                  </div>
+                  <div class="inline-form">
+                    <button class="btn" id="dsPush">Push</button
+                    ><button class="btn ghost" id="dsPop">Pop</button
+                    ><button class="btn ghost" id="dsPeek">Peek</button>
+                  </div>
+                </div>
+                <div class="dsrow col" id="dsStackView"></div>
+                <p class="info" id="dsStackMsg" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ GRAPHICS STUDIO (filled by graphics.js) ============ -->
+        <section class="page" id="page-graphics"></section>
+      </main>
+    </div>
+
+    <!-- ============ MODALS ============ -->
+    <div
+      class="modal"
+      id="bookModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bookModalTitle"
+    >
+      <div class="box">
+        <div class="box-head">
+          <h3 id="bookModalTitle">Add book</h3>
+          <button class="icon-btn" data-close aria-label="Close">
+            <svg class="ic"><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <div class="field">
+          <label for="bId">Book ID</label
+          ><input id="bId" placeholder="e.g. B109" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="bTitle">Title</label
+          ><input id="bTitle" placeholder="Book title" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="bAuthor">Author</label
+          ><input id="bAuthor" placeholder="Author name" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="bType">Format</label>
+          <select id="bType">
+            <option value="print">Print book (14-day loan)</option>
+            <option value="ebook">E-book (7-day loan)</option>
+          </select>
+        </div>
+        <div class="field" id="bSizeField" hidden>
+          <label for="bSize">File size (MB)</label
+          ><input id="bSize" inputmode="decimal" placeholder="e.g. 12.5" />
+        </div>
+        <div class="box-actions">
+          <button class="btn ghost" data-close>Cancel</button
+          ><button class="btn" id="saveBook">Save book</button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal"
+      id="memberModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="memberModalTitle"
+    >
+      <div class="box">
+        <div class="box-head">
+          <h3 id="memberModalTitle">Add member</h3>
+          <button class="icon-btn" data-close aria-label="Close">
+            <svg class="ic"><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <div class="field">
+          <label for="mId">Member ID</label
+          ><input id="mId" placeholder="e.g. M105" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="mName">Name</label
+          ><input id="mName" placeholder="Full name" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="mEmail">Email</label
+          ><input
+            id="mEmail"
+            type="email"
+            placeholder="name@example.com"
+            autocomplete="off"
+          />
+        </div>
+        <div class="box-actions">
+          <button class="btn ghost" data-close>Cancel</button
+          ><button class="btn" id="saveMember">Save member</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

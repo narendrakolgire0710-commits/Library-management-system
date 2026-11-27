@@ -1,2 +1,0 @@
-101|1|Rahul|C++ Programming
-103|2|Amit|Computer Graphics
